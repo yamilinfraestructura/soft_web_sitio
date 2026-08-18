@@ -1,0 +1,126 @@
+/* ============================================================
+   MethodologyStep Component
+   ============================================================ */
+
+.methodology-step {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+/* Card */
+.methodology-step__card {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--space-lg) var(--space-md);
+  border-radius: var(--card-border-radius);
+  background: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  transition: box-shadow var(--transition-base), transform var(--transition-base), border-color var(--transition-base);
+  gap: var(--space-xs);
+}
+
+.methodology-step__card:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-4px);
+  border-color: var(--color-primary);
+}
+
+/* Large background number */
+.methodology-step__number {
+  position: absolute;
+  top: -8px;
+  right: 8px;
+  font-size: 8rem;
+  font-weight: 900;
+  color: var(--color-primary);
+  opacity: 0.07;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Icon */
+.methodology-step__icon {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-primary);
+  color: var(--color-white);
+  border-radius: 50%;
+  margin-bottom: var(--space-xs);
+  flex-shrink: 0;
+  transition: background var(--transition-base), transform var(--transition-base);
+}
+
+.methodology-step__card:hover .methodology-step__icon {
+  background: var(--color-accent);
+  transform: scale(1.08);
+}
+
+/* Text */
+.methodology-step__title {
+  font-size: var(--text-subtitle);
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.methodology-step__description {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+/* Connector between steps */
+.methodology-step__connector {
+  width: 40px;
+  flex-shrink: 0;
+  height: 2px;
+  background: linear-gradient(to right, var(--color-primary), var(--color-accent));
+  position: relative;
+}
+
+.methodology-step__connector::after {
+  content: '';
+  position: absolute;
+  right: -5px;
+  top: -4px;
+  width: 0;
+  height: 0;
+  border-left: 8px solid var(--color-accent);
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+}
+
+/* ============================================================
+   Responsive — mobile: vertical stack
+   ============================================================ */
+@media (max-width: 768px) {
+  .methodology-step {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .methodology-step__connector {
+    width: 2px;
+    height: 32px;
+    background: linear-gradient(to bottom, var(--color-primary), var(--color-accent));
+    margin: 0 auto;
+  }
+
+  .methodology-step__connector::after {
+    right: -4px;
+    top: unset;
+    bottom: -6px;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 8px solid var(--color-accent);
+  }
+}

@@ -1,0 +1,23 @@
+.section-home {
+  position: relative;
+  height: 100dvh;
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: url('/fondo_soft_desktop.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  text-align: center;
+}
+
+.home-content {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .section-home {
+    background-attachment: scroll;
+  }
+}

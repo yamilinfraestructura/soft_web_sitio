@@ -1,0 +1,51 @@
+.section-about {
+  background-color: var(--color-bg-alt);
+  text-align: center;
+}
+
+.section-title {
+  font-size: var(--text-heading);
+  color: var(--color-primary);
+  font-weight: 900;
+  margin-bottom: var(--space-xs);
+}
+
+.section-subtitle {
+  font-size: var(--text-subtitle);
+  color: var(--color-text-primary);
+  font-weight: 700;
+  margin-bottom: var(--space-md);
+  text-transform: uppercase;
+}
+
+.about-description {
+  font-size: var(--text-base);
+  color: var(--color-text-secondary);
+  max-width: 900px;
+  margin: 0 auto var(--space-xl);
+  line-height: 1.6;
+}
+
+.team-grid {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-xl);
+  flex-wrap: wrap;
+  padding-block: 105px;
+}
+
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 3rem;
+  }
+  .section-subtitle {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .team-grid {
+    gap: var(--space-lg);
+    padding-block: var(--space-xl);
+  }
+}
