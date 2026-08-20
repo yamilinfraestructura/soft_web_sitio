@@ -15,9 +15,11 @@ export interface TeamMember {
 
 export interface ServiceItem {
   id: number;
-  icon: string;
+  image: string;
   title: string;
   description: string;
+  ctaText?: string;
+  ctaLink?: string;
 }
 
 export interface SystemItem {

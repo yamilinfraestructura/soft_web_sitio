@@ -5,7 +5,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-image: url('/fondo_soft_desktop.jpg');
+  background-image: url('/banner_nuevo.png');
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
@@ -16,8 +16,25 @@
   display: none;
 }
 
+@media (max-width: 1024px) {
+  .section-home {
+    height: 70vh;
+    min-height: 500px;
+    background-attachment: scroll;
+  }
+}
+
 @media (max-width: 768px) {
   .section-home {
-    background-attachment: scroll;
+    height: 50vh;
+    min-height: 400px;
+    background-position: top center;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-home {
+    height: 35vh;
+    min-height: 250px;
   }
 }

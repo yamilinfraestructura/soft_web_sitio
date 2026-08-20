@@ -62,7 +62,7 @@
 .navbar__link {
   position: relative;
   color: var(--color-white);
-  font-size: var(--text-base);
+  font-size: 2rem; /* 16px */
   font-weight: 500;
   transition: opacity var(--transition-fast);
   padding-bottom: 4px;

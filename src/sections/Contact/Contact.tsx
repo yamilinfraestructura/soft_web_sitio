@@ -17,6 +17,10 @@ export default function Contact() {
 
   return (
     <section id="contacto" className="section-contact section-padding">
+      <video className="contact-video-bg" autoPlay loop muted playsInline>
+        <source src="/video01.mp4" type="video/mp4" />
+      </video>
+      <div className="contact-overlay"></div>
       <div className="container contact-container">
         <div className="contact-info">
           <h2 className="contact-title">Contactanos</h2>

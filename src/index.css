@@ -8,7 +8,7 @@
    ============================================================ */
 :root {
   /* Brand */
-  --color-primary:        #13005A;
+  --color-primary:        #150050;
   --color-primary-dark:   #0B0040;
   --color-primary-light:  #1E0080;
   --color-accent:         #3B82F6;
@@ -199,6 +199,7 @@ a {
   font-weight: 700;
   line-height: 1.2;
   margin-bottom: var(--space-sm);
+  text-transform: uppercase;
 }
 
 .section-subtitle {

@@ -22,7 +22,7 @@
   font-size: var(--text-base);
   color: var(--color-text-secondary);
   max-width: 900px;
-  margin: 0 auto var(--space-xl);
+  margin: 0 auto var(--space-lg);
   line-height: 1.6;
 }
 
