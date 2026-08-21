@@ -7,8 +7,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: 'Co-Founder & CEO',
     photo: '/foto_yamil.jpeg',
     alt: 'Foto de Yamil, Co-Founder y CEO de SOFTECH',
-    linkedin: '#',
-    github: '#',
+    linkedin: 'https://www.linkedin.com/in/yamilsaad/',
+    github: 'https://github.com/yamilinfraestructura',
   },
   {
     id: 2,
@@ -16,7 +16,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: 'Co-Founder & CTO',
     photo: '/foto_adri.jpeg',
     alt: 'Foto de Adrian, Co-Founder y CTO de SOFTECH',
-    linkedin: '#',
-    github: '#',
+    linkedin: 'https://www.linkedin.com/in/adrian-zussino-20318312/',
+    github: 'https://github.com/adrzuss',
   },
 ];

@@ -1,18 +1,37 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
+import emailjs from '@emailjs/browser';
 import './Contact.css';
 
+const EMAILJS_SERVICE_ID = 'service_yzr7sqf';
+const EMAILJS_TEMPLATE_ID = 'template_qpt3yig';
+const EMAILJS_PUBLIC_KEY = 'wZqWKOE6dAJUkpGFA';
+
+type FormStatus = 'idle' | 'sending' | 'success' | 'error';
+
 export default function Contact() {
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const formRef = useRef<HTMLFormElement>(null);
+  const [status, setStatus] = useState<FormStatus>('idle');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Form submitted:', formData);
-    alert('Mensaje enviado (simulación)');
-    setFormData({ name: '', email: '', message: '' });
-  };
+    if (!formRef.current) return;
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    setStatus('sending');
+
+    emailjs
+      .sendForm(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        formRef.current,
+        EMAILJS_PUBLIC_KEY
+      )
+      .then(() => {
+        setStatus('success');
+        formRef.current?.reset();
+      })
+      .catch(() => {
+        setStatus('error');
+      });
   };
 
   return (
@@ -28,46 +47,75 @@ export default function Contact() {
             Estamos listos para impulsar el crecimiento de tu empresa. Dejanos tu mensaje y te contactaremos a la brevedad.
           </p>
           <div className="contact-details">
-            <p><strong>Email:</strong> info@softech.com</p>
-            <p><strong>Teléfono:</strong> +54 11 1234-5678</p>
-            <p><strong>Ubicación:</strong> Buenos Aires, Argentina</p>
+            <p><strong>Ubicación:</strong> San Juan, Argentina</p>
           </div>
         </div>
-        <form className="contact-form" onSubmit={handleSubmit}>
+
+        <form ref={formRef} className="contact-form" onSubmit={handleSubmit} noValidate>
           <div className="form-group">
-            <label htmlFor="name">Nombre</label>
-            <input 
-              type="text" 
-              id="name" 
-              name="name" 
-              value={formData.name}
-              onChange={handleChange}
-              required 
+            <label htmlFor="from_name">Nombre</label>
+            <input
+              type="text"
+              id="from_name"
+              name="from_name"
+              placeholder="Tu nombre"
+              required
             />
           </div>
+
           <div className="form-group">
-            <label htmlFor="email">Email</label>
-            <input 
-              type="email" 
-              id="email" 
-              name="email" 
-              value={formData.email}
-              onChange={handleChange}
-              required 
+            <label htmlFor="reply_to">Email</label>
+            <input
+              type="email"
+              id="reply_to"
+              name="reply_to"
+              placeholder="tu@email.com"
+              required
             />
           </div>
+
+          <div className="form-group">
+            <label htmlFor="phone">
+              Teléfono <span className="form-optional">(opcional)</span>
+            </label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              placeholder="+54 11 XXXX-XXXX"
+            />
+          </div>
+
           <div className="form-group">
             <label htmlFor="message">Mensaje</label>
-            <textarea 
-              id="message" 
-              name="message" 
+            <textarea
+              id="message"
+              name="message"
               rows={5}
-              value={formData.message}
-              onChange={handleChange}
-              required 
+              placeholder="¿En qué podemos ayudarte?"
+              required
+              style={{ resize: 'none' }}
             />
           </div>
-          <button type="submit" className="btn-secondary">Enviar Mensaje</button>
+
+          <button
+            type="submit"
+            className="btn-secondary"
+            disabled={status === 'sending'}
+          >
+            {status === 'sending' ? 'Enviando...' : 'Enviar Mensaje'}
+          </button>
+
+          {status === 'success' && (
+            <p className="form-feedback form-feedback--success">
+              ✓ Mensaje enviado correctamente. ¡Nos ponemos en contacto pronto!
+            </p>
+          )}
+          {status === 'error' && (
+            <p className="form-feedback form-feedback--error">
+              ✗ Hubo un error al enviar. Intentá de nuevo o escribinos directamente.
+            </p>
+          )}
         </form>
       </div>
     </section>
