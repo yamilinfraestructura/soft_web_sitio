@@ -4,7 +4,7 @@
   overflow: hidden;
   background-size: cover;
   background-position: center;
-  min-height: 340px;
+  min-height: 360px;
   display: flex;
   align-items: flex-end;
   box-shadow: var(--shadow-card);
@@ -12,14 +12,14 @@
 }
 
 .service-card:hover {
-  transform: translateY(-8px);
+  transform: translateY(-6px);
   box-shadow: var(--shadow-hover);
 }
 
 .service-card__overlay {
   position: absolute;
   inset: 0;
-  background: rgba(21, 0, 80, 0.75); /* #150050 with opacity */
+  background: rgba(21, 0, 80, 0.78); /* #150050 con opacidad */
   transition: background var(--transition-base);
   z-index: 1;
 }
@@ -45,12 +45,28 @@
 
 .service-card__description {
   font-size: var(--text-base);
-  margin-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
   line-height: 1.5;
   color: rgba(255, 255, 255, 0.9);
 }
 
-.service-card__cta {
+.service-card__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.service-card__btn-consult {
+  padding: 8px 18px;
+  font-size: var(--text-xs);
+  border-radius: 6px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.service-card__btn-more {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -58,13 +74,30 @@
   font-weight: 700;
   color: #ed155d;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   transition: color var(--transition-fast), transform var(--transition-fast);
-  margin-top: var(--space-xs);
+  cursor: pointer;
 }
 
-.service-card__cta:hover {
-  color: #ff3377;
-  transform: translateX(4px);
+.service-card__btn-more svg {
+  transition: transform var(--transition-fast);
+}
+
+.service-card__btn-more:hover {
+  color: #ff4d84;
   text-decoration: underline;
+}
+
+.service-card__btn-more:hover svg {
+  transform: translateX(4px);
+}
+
+@media (max-width: 480px) {
+  .service-card {
+    min-height: 320px;
+  }
+
+  .service-card__actions {
+    gap: var(--space-sm);
+  }
 }
