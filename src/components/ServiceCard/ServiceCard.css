@@ -51,17 +51,20 @@
 }
 
 .service-card__cta {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-size: var(--text-sm);
   font-weight: 700;
-  color: var(--color-accent);
+  color: #ed155d;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  transition: color var(--transition-fast);
+  letter-spacing: 0.08em;
+  transition: color var(--transition-fast), transform var(--transition-fast);
   margin-top: var(--space-xs);
 }
 
 .service-card__cta:hover {
-  color: var(--color-white);
+  color: #ff3377;
+  transform: translateX(4px);
   text-decoration: underline;
 }

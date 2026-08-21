@@ -139,7 +139,7 @@
 .footer__social:hover {
   border-color: var(--color-accent);
   color: var(--color-white);
-  background: rgba(59, 130, 246, 0.15);
+  background: rgba(237, 21, 93, 0.2);
 }
 
 /* Copyright bar */

@@ -12,7 +12,7 @@
   text-align: center;
 }
 
-.home-content {
+.home-mobile-cta {
   display: none;
 }
 
@@ -26,15 +26,66 @@
 
 @media (max-width: 768px) {
   .section-home {
-    height: 50vh;
-    min-height: 400px;
-    background-position: top center;
+    height: 100dvh;
+    min-height: 500px;
+    background-image: url('/banner_mobile.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: scroll;
+    padding: 0;
+  }
+
+  .home-mobile-cta {
+    display: block;
+    position: absolute;
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    width: max-content;
+  }
+
+  .home-mobile-btn {
+    padding: 12px 32px;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    border-radius: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-primary);
+    border: 2px solid var(--color-accent);
+    color: var(--color-white);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+  }
+
+  .home-mobile-btn:hover,
+  .home-mobile-btn:active {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    transform: scale(1.04);
+    box-shadow: 0 8px 24px rgba(237, 21, 93, 0.45);
   }
 }
 
 @media (max-width: 480px) {
   .section-home {
-    height: 35vh;
-    min-height: 250px;
+    height: 100dvh;
+    min-height: 480px;
+    background-image: url('/banner_mobile.png');
+    background-size: cover;
+    background-position: center;
+    padding: 0;
+  }
+
+  .home-mobile-cta {
+    bottom: 30px;
+  }
+
+  .home-mobile-btn {
+    padding: 12px 28px;
   }
 }

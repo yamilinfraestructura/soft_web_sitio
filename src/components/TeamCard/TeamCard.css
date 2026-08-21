@@ -80,18 +80,25 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   border: 1.5px solid var(--color-border);
   color: var(--color-primary);
-  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+  background: var(--color-white);
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .team-card__social-link:hover {
-  background: var(--color-primary);
-  border-color: var(--color-primary);
-  color: var(--color-white);
+  background: #fff;
+  border-color: #ed155d;
+  color: #ed155d;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 14px rgba(237, 21, 93, 0.35);
+}
+
+.team-card__social-link:hover svg {
+  stroke: #ed155d;
 }
 
 /* Responsive */

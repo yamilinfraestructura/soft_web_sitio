@@ -92,8 +92,8 @@
 }
 
 .system-card__check {
-  color: var(--color-accent);
-  font-weight: 700;
+  color: #ed155d;
+  font-weight: 900;
   font-size: var(--text-subtitle);
   flex-shrink: 0;
 }
