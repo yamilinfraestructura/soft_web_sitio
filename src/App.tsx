@@ -5,6 +5,7 @@ import Home from './sections/Home/Home';
 import About from './sections/About/About';
 import Services from './sections/Services/Services';
 import Systems from './sections/Systems/Systems';
+import TechStack from './components/TechStack/TechStack';
 import Methodology from './sections/Methodology/Methodology';
 import Contact from './sections/Contact/Contact';
 import Footer from './components/Footer/Footer';
@@ -67,6 +68,7 @@ function App() {
             <Home />
             <About />
             <Services onSelectService={handleSelectService} />
+            <TechStack />
             <Systems />
             <Methodology />
             <Contact />

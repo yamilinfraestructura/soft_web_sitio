@@ -104,6 +104,14 @@
     grid-template-columns: 1fr;
     gap: var(--space-xl);
   }
+  
+  .contact-video-bg {
+    /* En mobile el contenedor es muy alto, cover lo pixela al hacer mucho zoom. 
+       Contain lo achica para que entre a lo ancho. */
+    object-fit: contain;
+    object-position: center 20%;
+    opacity: 0.7;
+  }
 }
 
 /* Optional label hint */

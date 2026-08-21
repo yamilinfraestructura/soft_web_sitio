@@ -1,0 +1,163 @@
+.tech-stack-section {
+  padding: 4rem 0;
+  background-color: var(--color-bg);
+  overflow: hidden; /* Importante para el marquee */
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.tech-stack-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.tech-stack-eyebrow {
+  color: var(--color-accent);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+}
+
+.tech-stack-title {
+  color: var(--color-primary);
+  font-size: 2rem;
+  font-weight: 800;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+/* Marquee wrapper with gradient masks for smooth fade in/out at edges */
+.tech-stack-marquee-wrapper {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  user-select: none;
+  gap: 2rem;
+  mask-image: linear-gradient(
+    to right,
+    hsl(0 0% 0% / 0),
+    hsl(0 0% 0% / 1) 10%,
+    hsl(0 0% 0% / 1) 90%,
+    hsl(0 0% 0% / 0)
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    hsl(0 0% 0% / 0),
+    hsl(0 0% 0% / 1) 10%,
+    hsl(0 0% 0% / 1) 90%,
+    hsl(0 0% 0% / 0)
+  );
+}
+
+.tech-stack-track {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 2rem;
+  min-width: 100%;
+  animation: marquee 30s linear infinite;
+}
+
+/* Pause animation on hover for better readability */
+.tech-stack-marquee-wrapper:hover .tech-stack-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-50% - 1rem)); /* Mueve exactamente la mitad para un loop perfecto considerando el gap */
+  }
+}
+
+.tech-card {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.25rem 2rem;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  min-width: 250px;
+}
+
+.tech-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  border-color: var(--color-accent);
+}
+
+.tech-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  background-color: rgba(21, 0, 80, 0.03); /* color-primary with opacity */
+  color: var(--color-primary);
+  transition: all 0.3s ease;
+}
+
+.tech-card__icon svg {
+  width: 36px;
+  height: 36px;
+}
+
+.tech-card:hover .tech-card__icon {
+  background-color: var(--color-accent);
+  color: white;
+}
+
+.tech-card__info {
+  display: flex;
+  flex-direction: column;
+}
+
+.tech-card__name {
+  font-weight: 700;
+  color: var(--color-text);
+  font-size: 1.3rem;
+}
+
+.tech-card__category {
+  font-size: 0.9rem;
+  color: var(--color-text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+@media (max-width: 768px) {
+  .tech-stack-title {
+    font-size: 1.5rem;
+  }
+  
+  .tech-card {
+    padding: 1rem 1.5rem;
+    min-width: 200px;
+  }
+  
+  .tech-card__icon {
+    width: 48px;
+    height: 48px;
+  }
+  
+  .tech-card__icon svg {
+    width: 28px;
+    height: 28px;
+  }
+  
+  .tech-card__name {
+    font-size: 1.1rem;
+  }
+  
+  .tech-card__category {
+    font-size: 0.75rem;
+  }
+}
