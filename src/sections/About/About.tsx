@@ -1,5 +1,3 @@
-import { TEAM_MEMBERS } from '../../data/team';
-import TeamCard from '../../components/TeamCard/TeamCard';
 import './About.css';
 
 export default function About() {
@@ -7,14 +5,15 @@ export default function About() {
     <section id="nosotros" className="section-about section-padding">
       <div className="container">
         <h2 className="section-title">Quienes Somos</h2>
-        <h3 className="section-subtitle">EQUIPO COFUNDER</h3>
-        <p className="about-description">
-          Somos un equipo dedicado a lograr la excelencia en cada proyecto y afianzar la confianza de tu empresa en nosotros
-        </p>
-        <div className="team-grid">
-          {TEAM_MEMBERS.map(member => (
-            <TeamCard key={member.id} member={member} />
-          ))}
+        <h3 className="section-subtitle">NUESTRO EQUIPO</h3>
+        
+        <div className="about-content-wrapper">
+          <p className="about-description-large">
+            Somos un equipo descentralizado de colaboradores altamente cualificados, con experiencia tanto en Argentina como a nivel internacional.
+          </p>
+          <p className="about-description-secondary">
+            Nos dedicamos a construir software de calidad, utilizando las últimas tecnologías y metodologías de trabajo potenciadas con <strong>inteligencia artificial</strong> para ofrecer productos multiplataforma, seguros y altamente escalables a nuestros clientes.
+          </p>
         </div>
 
         <div className="clients-section">
